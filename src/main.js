@@ -7,9 +7,9 @@ const makeOrder = (delay, shouldResolve) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (shouldResolve === 'fulfilled') {
-        resolve('готове');
+        resolve(delay);
       } else {
-        reject('скасовано');
+        reject(delay);
       }
     }, delay);
   });
@@ -36,12 +36,12 @@ form.addEventListener('submit', e => {
     .then(value => {
       row.classList.remove('row-pending');
       row.classList.add('row-ok');
-      row.innerHTML = `✅ ${formData_.get('drink')} · ${value} · ${delay} ms`;
+      row.innerHTML = `✅ ${formData_.get('drink')} · готово · ${value} ms`;
     })
     .catch(value => {
       row.classList.remove('row-pending');
       row.classList.add('row-err');
-      row.innerHTML = `❌ ${formData_.get('drink')} · ${value} · ${delay} ms`;
+      row.innerHTML = `❌ ${formData_.get('drink')} · скасовано · ${value} ms`;
     })
     .finally(() => {
       row.innerHTML += ` · ${new Date().toLocaleTimeString('uk-UA')}`;
